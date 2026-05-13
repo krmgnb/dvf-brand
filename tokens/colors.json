@@ -1,0 +1,27 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "dvf": {
+    "color": {
+      "deep-blue": {
+        "$value": "#263A9A",
+        "$type": "color",
+        "$description": "Primary brand color. Logo, CTAs, headlines on cream bg."
+      },
+      "cream": {
+        "$value": "#F0EBE5",
+        "$type": "color",
+        "$description": "Primary background. Warm, premium, never use pure white."
+      },
+      "light-blue": {
+        "$value": "#98B4DF",
+        "$type": "color",
+        "$description": "Accent. Gradients, hover states, subtle overlays."
+      },
+      "black": {
+        "$value": "#030303",
+        "$type": "color",
+        "$description": "Body text on cream. Strategic black, never pure #000."
+      }
+    }
+  }
+}

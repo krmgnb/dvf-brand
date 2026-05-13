@@ -1,0 +1,28 @@
+/* DVF Brand Colors — De Videofabriek
+ * Single source of truth voor brand-kleuren.
+ * Update hier = update overal die deze tokens importeert.
+ */
+
+:root {
+  /* Primary palette */
+  --dvf-deep-blue: #263A9A;
+  --dvf-cream: #F0EBE5;
+  --dvf-light-blue: #98B4DF;
+  --dvf-black: #030303;
+
+  /* Semantic aliases (gebruik deze in componenten, niet de primary tokens direct) */
+  --dvf-bg: var(--dvf-cream);
+  --dvf-bg-inverse: var(--dvf-deep-blue);
+  --dvf-text: var(--dvf-black);
+  --dvf-text-inverse: var(--dvf-cream);
+  --dvf-text-accent: var(--dvf-deep-blue);
+  --dvf-accent: var(--dvf-light-blue);
+  --dvf-cta-bg: var(--dvf-deep-blue);
+  --dvf-cta-text: var(--dvf-cream);
+
+  /* RGB-channels voor rgba()-gebruik (overlays, shadows) */
+  --dvf-deep-blue-rgb: 38, 58, 154;
+  --dvf-cream-rgb: 240, 235, 229;
+  --dvf-light-blue-rgb: 152, 180, 223;
+  --dvf-black-rgb: 3, 3, 3;
+}

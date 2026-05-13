@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Laag_2" data-name="Laag 2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 379.17 348.14">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #98b4df;
+      }
+    </style>
+  </defs>
+  <g id="logo_mark" data-name="logo mark">
+    <g>
+      <rect class="cls-1" x="-133.51" y="133.51" width="348.14" height="81.12" transform="translate(214.63 133.51) rotate(90)"/>
+      <path class="cls-1" d="M90.75,0l41.41,156.74s5.83,12.83,0,35.58c-5.83,22.75-41.41,155.82-41.41,155.82h81.66l44.33-158.15s5.83-14,0-33.25C210.91,137.49,172.42,0,172.42,0h-81.66Z"/>
+      <path class="cls-1" d="M181.75,0l81.66,147.99s16.33,23.92,0,52.5c-16.33,28.58-81.66,147.65-81.66,147.65h81.66l108.49-149.99s16.33-25.08,0-47.83C355.57,127.58,264,0,264,0h-82.25Z"/>
+    </g>
+  </g>
+</svg>
