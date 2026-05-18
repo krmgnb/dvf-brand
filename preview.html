@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <title>DVF — Brand Preview 2026</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%; min-height: 100vh;
+      background: var(--dvf-bg); color: var(--dvf-text);
+      font-family: var(--dvf-font-body); font-weight: 400;
+      -webkit-font-smoothing: antialiased;
+    }
+    .canvas { max-width: 1080px; margin: 0 auto; padding: 6vh 6vw; display: grid; gap: 6vh; }
+    h2 {
+      font-size: 1.4vh; text-transform: uppercase;
+      letter-spacing: 0.18em; color: var(--dvf-text);
+      opacity: 0.6; font-weight: 600;
+    }
+    .reel-frame {
+      width: 100%; aspect-ratio: 9 / 16;
+      background: var(--dvf-bg);
+      display: grid; place-items: center; gap: 3vh;
+      border: 1px solid rgba(var(--dvf-black-rgb), 0.1);
+      border-radius: var(--dvf-radius-md);
+      padding: 4vh; text-align: center;
+    }
+    .reel-frame.inverse { background: var(--dvf-bg-inverse); color: var(--dvf-text-inverse); }
+    .reel-frame.inverse h2, .reel-frame.inverse .tagline { color: var(--dvf-cream); opacity: 0.85; }
+    .display {
+      font-family: var(--dvf-font-display);
+      font-size: 7vh; font-weight: 900;
+      line-height: var(--dvf-line-display);
+      letter-spacing: var(--dvf-tracking-display);
+      color: var(--dvf-text-accent);
+    }
+    .display.inv { color: var(--dvf-cream); }
+    .tagline {
+      font-size: var(--dvf-size-body-lg);
+      color: var(--dvf-text);
+      opacity: 0.7;
+    }
+
+    .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2vh; }
+    .swatch {
+      aspect-ratio: 1; border-radius: var(--dvf-radius-md);
+      display: flex; flex-direction: column;
+      justify-content: flex-end; padding: 1.2vh;
+      font-size: 1.3vh; font-weight: 700;
+      border: 1px solid rgba(var(--dvf-black-rgb), 0.1);
+    }
+    .swatch span { display: block; opacity: 0.75; font-weight: 400; font-size: 1.1vh; margin-top: 0.3vh; }
+    .swatch.dark-text { color: var(--dvf-black); }
+    .swatch.light-text { color: var(--dvf-cream); }
+
+    .type-scale > div { padding: 1.2vh 0; border-bottom: 1px solid rgba(var(--dvf-black-rgb), 0.1); }
+    .lbl { font-size: 1.3vh; opacity: 0.6; margin-top: 0.4vh; }
+
+    .display-row { font-family: var(--dvf-font-display); font-size: var(--dvf-size-display); font-weight: 800; letter-spacing: var(--dvf-tracking-display); line-height: var(--dvf-line-display); color: var(--dvf-text-accent); }
+    .hook    { font-family: var(--dvf-font-display); font-size: var(--dvf-size-hook); font-weight: 800; letter-spacing: var(--dvf-tracking-headline); line-height: 1.0; }
+    .h1text  { font-family: var(--dvf-font-display); font-size: var(--dvf-size-h1); font-weight: 700; letter-spacing: var(--dvf-tracking-headline); }
+    .h2text  { font-size: var(--dvf-size-h2); font-weight: 600; }
+    .bodytxt { font-size: var(--dvf-size-body-lg); font-weight: 400; line-height: var(--dvf-line-body); }
+    .captxt  { font-size: var(--dvf-size-caption); opacity: 0.6; line-height: var(--dvf-line-caption); }
+    .tagtxt  { font-size: var(--dvf-size-tag); font-weight: 700; letter-spacing: var(--dvf-tracking-tag); text-transform: uppercase; color: var(--dvf-text-accent); }
+
+    .services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5vh; }
+    .service {
+      padding: 2vh;
+      background: rgba(var(--dvf-deep-blue-rgb), 0.08);
+      border-radius: var(--dvf-radius-md);
+    }
+    .service .num {
+      font-size: 1.2vh; font-weight: 700;
+      color: var(--dvf-text-accent);
+      letter-spacing: 0.12em;
+      margin-bottom: 0.6vh;
+    }
+    .service .title { font-size: 2.4vh; font-weight: 700; color: var(--dvf-text); }
+    .service .claim { font-size: 1.6vh; font-weight: 400; opacity: 0.7; margin-top: 0.4vh; }
+
+    .values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5vh; text-align: center; }
+    .value {
+      padding: 2vh 1vh;
+      background: var(--dvf-bg-inverse); color: var(--dvf-cream);
+      border-radius: var(--dvf-radius-md);
+    }
+    .value .num {
+      font-family: var(--dvf-font-display);
+      font-size: 4vh; font-weight: 900;
+      color: var(--dvf-light-blue);
+    }
+    .value .label {
+      font-size: 1.8vh; font-weight: 700;
+      margin-top: 0.6vh;
+      letter-spacing: -0.01em;
+    }
+
+    .anchors { display: grid; gap: 1.5vh; }
+    .anchor {
+      padding: 2.5vh;
+      background: rgba(var(--dvf-deep-blue-rgb), 0.06);
+      border-left: 3px solid var(--dvf-deep-blue);
+      border-radius: 0 var(--dvf-radius-sm) var(--dvf-radius-sm) 0;
+      font-family: var(--dvf-font-display);
+      font-size: 2.6vh; font-weight: 700;
+      line-height: 1.15;
+      color: var(--dvf-text-accent);
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+
+    <section style="display:grid; grid-template-columns: 1fr 1fr; gap: 2vh;">
+      <div class="reel-frame">
+        <h2 style="opacity:0.5;">Cream-mode</h2>
+        <div class="display">Videoproductie voor ambitieuze merken</div>
+        <div class="tagline">Van concept tot publicatie.</div>
+      </div>
+      <div class="reel-frame inverse">
+        <h2>Deep-blue mode</h2>
+        <div class="display inv">Videoproductie voor ambitieuze merken</div>
+        <div class="tagline">Van concept tot publicatie.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Brand palette (4 kleuren)</h2>
+      <div class="swatches">
+        <div class="swatch light-text" style="background: var(--dvf-deep-blue);">Deep blue<span>#263A9A</span></div>
+        <div class="swatch dark-text" style="background: var(--dvf-cream);">Cream<span>#F0EBE5</span></div>
+        <div class="swatch dark-text" style="background: var(--dvf-light-blue);">Light blue<span>#98B4DF</span></div>
+        <div class="swatch light-text" style="background: var(--dvf-black);">Strategic black<span>#030303</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Type scale — Area Extended (display) + Inter (body)</h2>
+      <div class="type-scale">
+        <div><div class="display-row">Strategische verhalen</div><div class="lbl">display · 8.5vh · Area Extended 800</div></div>
+        <div><div class="hook">Wij regisseren.</div><div class="lbl">hook · 7vh · Area Extended 800</div></div>
+        <div><div class="h1text">Brandfilms · Advertenties · Podcasts</div><div class="lbl">h1 · 5.5vh · Area Extended 700</div></div>
+        <div><div class="h2text">Wij maken video's die mensen raken</div><div class="lbl">h2 · 4vh · Inter 600</div></div>
+        <div><div class="bodytxt">Een brandfilm vertelt het verhaal achter jouw merk. Wij combineren sterke beelden, muziek en een heldere boodschap tot een film die blijft hangen.</div><div class="lbl">body-lg · 2.6vh · Inter 400</div></div>
+        <div><div class="captxt">bron — devideofabriek.nl</div><div class="lbl">caption · 1.5vh · Inter 500</div></div>
+        <div><div class="tagtxt">Plan een gesprek</div><div class="lbl">tag · 1.7vh · Inter 700 · 0.12em uppercase</div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>5 diensten</h2>
+      <div class="services">
+        <div class="service"><div class="num">01</div><div class="title">Brandfilms</div><div class="claim">Het verhaal achter jouw merk</div></div>
+        <div class="service"><div class="num">02</div><div class="title">Advertenties</div><div class="claim">Hook in eerste 2 seconden</div></div>
+        <div class="service"><div class="num">03</div><div class="title">Podcasts</div><div class="claim">Volledige productie</div></div>
+        <div class="service"><div class="num">04</div><div class="title">Social video's</div><div class="claim">Scroll-stoppers per platform</div></div>
+        <div class="service"><div class="num">05</div><div class="title">Editing</div><div class="claim">Iedere frame telt</div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Merkwaarden</h2>
+      <div class="values">
+        <div class="value"><div class="num">01</div><div class="label">Storytelling</div></div>
+        <div class="value"><div class="num">02</div><div class="label">Partner</div></div>
+        <div class="value"><div class="num">03</div><div class="label">Persoonlijk</div></div>
+        <div class="value"><div class="num">04</div><div class="label">Detail</div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Stem-ankers</h2>
+      <div class="anchors">
+        <div class="anchor">"Videoproductie voor ambitieuze merken"</div>
+        <div class="anchor">"Wij maken geen standaard content, wij regisseren en produceren strategische verhalen."</div>
+        <div class="anchor">"Van concept tot publicatie. Wij maken video's die mensen raken en merken laten groeien."</div>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
