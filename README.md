@@ -12,22 +12,10 @@ Single source of truth voor het merk **De Videofabriek**. Logos, kleuren, typogr
 - [`tokens/`](tokens/) — `colors.css` en `colors.json` voor codegebruik
 - [`fonts/README.md`](fonts/README.md) — fonts staan **niet** in deze repo (licenties), wel waar te krijgen
 
-## Quick reference
+## Kleuren, fonts, bedrijfsinfo
 
-- **Primary blue:** `#263A9A`
-- **Cream:** `#F0EBE5`
-- **Light blue:** `#98B4DF`
-- **Strategic black:** `#030303`
-- **Display font:** Area Extended (weight 700-900)
-- **Body font:** Inter
+Source of truth = [`BRAND.md`](BRAND.md) — kleurpalet (deep-blue/cream/light-blue/black), typografie (Area Extended + Inter) en bedrijfsgegevens staan daar. Deze README is alleen een index; dupliceer de waarden hier niet.
 
-## Bedrijf
+## Updates / sync
 
-- **Naam:** De Videofabriek (DVF)
-- **Locatie:** Rotterdam
-- **Wat:** Video-productiestudio voor B2B en D2C merken
-- **Site:** https://devideofabriek.nl
-
-## Updates
-
-Push naar `main` = canon. Voor major brand-updates (nieuwe component, kleurwijziging, font-swap): commit met `BREAKING:` prefix in commit message zodat crew en Claude Design weten dat re-link/re-sync nodig is.
+Push naar `main` = canon. De volledige brand-sync-pipeline (Drive + R2 CDN + symlinks + Notion + completeness) staat in [`CLAUDE.md`](../CLAUDE.md) (sectie "Brand-pipeline"). Major brand-updates committen met `BREAKING:` prefix zodat crew en Claude weten dat re-link/re-sync nodig is.
